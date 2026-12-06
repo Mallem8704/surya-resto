@@ -33,6 +33,7 @@ export async function POST(req: Request) {
             payment_method: body.payment_method,
             idempotency_key: body.idempotency_key,
             coupon_code: body.coupon_code,
+            discount_paise: body.discount_paise ? Number(body.discount_paise) : undefined,
         });
 
         return NextResponse.json(newOrder, { status: 201 });

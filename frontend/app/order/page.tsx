@@ -489,7 +489,7 @@ function CustomerOrderContent() {
         promo?: { code: string; discount_paise: number }
     ) => {
         // Enforce mandatory customer login gate before placing order
-        if (!isCustomerLoggedIn) {
+        if (!isCustomerLoggedIn && !safeStorage.getItem("surya_customer_token")) {
             requireCustomerAuth(() => {
                 handleCheckout(paymentMethod, customerNotes, promo);
             });

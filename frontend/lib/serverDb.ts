@@ -958,6 +958,7 @@ export const serverDb = {
             item_id?: number;
             menu_item_id?: number;
             variant_id?: number | null;
+            addon_ids?: number[];
             qty?: number;
             quantity?: number;
             notes?: string;
@@ -967,6 +968,7 @@ export const serverDb = {
         payment_method?: "upi" | "card" | "cash" | "counter" | "cod";
         idempotency_key?: string | null;
         coupon_code?: string | null;
+        discount_paise?: number;
     }): Promise<OrderData> {
         const sb = getSupabaseAdmin();
         const useSupabase = Boolean(sb && (await ensureSupabaseSeeded()));
@@ -1013,7 +1015,15 @@ export const serverDb = {
                 }
             }
 
-            unitPrice += calcAddonsTotal(it.selected_addons_json);
+            let addonsJson = it.selected_addons_json || null;
+            if (!addonsJson && Array.isArray(it.addon_ids) && it.addon_ids.length > 0 && dish?.addons) {
+                const matchedAddons = dish.addons.filter((a) => a.id && it.addon_ids!.includes(a.id));
+                if (matchedAddons.length > 0) {
+                    addonsJson = JSON.stringify(matchedAddons);
+                }
+            }
+
+            unitPrice += calcAddonsTotal(addonsJson);
             const itemTotal = unitPrice * qty;
             subtotalPaise += itemTotal;
 
@@ -1021,7 +1031,7 @@ export const serverDb = {
                 item_id: itemId || null,
                 variant_id: it.variant_id ? Number(it.variant_id) : null,
                 variant_name: variantName,
-                selected_addons_json: it.selected_addons_json || null,
+                selected_addons_json: addonsJson,
                 item_name: dish ? dish.name : `Item #${itemId}`,
                 qty,
                 unit_price_paise: unitPrice,
@@ -1031,7 +1041,7 @@ export const serverDb = {
         }
 
         const taxPaise = Math.round(subtotalPaise * 0.05);
-        let discountPaise = 0;
+        let discountPaise = input.discount_paise ? Math.max(0, Number(input.discount_paise)) : 0;
 
         if (input.coupon_code) {
             const val = await serverDb.validateCoupon(input.coupon_code, subtotalPaise);
