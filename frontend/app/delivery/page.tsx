@@ -852,12 +852,7 @@ function DeliveryOrderContent() {
             return;
         }
 
-        // Mandatory Customer Login Gate
-        if (!isCustomerLoggedIn) {
-            setShowAuthModal(true);
-            toast.error("Please sign in or create an account to place a delivery order");
-            return;
-        }
+        // Seamless zero-friction guest checkout: auto-authenticate after phone validation below
 
         let phoneClean = (customerPhone.trim() || customer?.phone || "").replace(/\D/g, "");
         if (phoneClean.startsWith("91") && phoneClean.length === 12) {
@@ -882,6 +877,20 @@ function DeliveryOrderContent() {
 
         setIsPlacingOrder(true);
         try {
+            // Auto-login / register customer seamlessly using their checkout phone & name
+            if (!isCustomerLoggedIn) {
+                try {
+                    const authRes = await api.quickLoginCustomer({
+                        phone: phoneClean,
+                        name: customerName.trim() || undefined,
+                    });
+                    if (authRes?.access_token && authRes?.customer) {
+                        loginCustomer(authRes.access_token, authRes.customer);
+                    }
+                } catch {
+                    // Non-blocking: order can still proceed as guest delivery
+                }
+            }
             // Generate client-side UUID idempotency key to prevent double submit
             const idempotencyKey =
                 typeof crypto !== "undefined" && crypto.randomUUID
@@ -2119,7 +2128,7 @@ function DeliveryOrderContent() {
                                 className="w-full py-3.5 text-sm font-bold shadow-lg shadow-terracotta-600/30 flex items-center justify-between"
                             >
                                 <span className="inline-flex items-center gap-1.5">
-                                    <span>{isCustomerLoggedIn ? "Confirm & Order Free Delivery" : "Sign In & Order Delivery"}</span>
+                                    <span>"Confirm & Order Free Delivery"</span>
                                     <Bike className="w-4 h-4" />
                                 </span>
                                 <span className="font-mono font-black">{formatRupees(totalPaise)}</span>
