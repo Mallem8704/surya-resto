@@ -8,6 +8,28 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 86400,
     contentDispositionType: "inline",
   },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "surya-resto.vercel.app" }],
+        destination: "https://www.suryafamilyrestaurant.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "frontend-lake-iota-65.vercel.app" }],
+        destination: "https://www.suryafamilyrestaurant.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: ".*\\.vercel\\.app" }],
+        destination: "https://www.suryafamilyrestaurant.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

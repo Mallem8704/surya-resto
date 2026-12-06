@@ -603,14 +603,11 @@ export default function AdminTablesPage() {
                                     onChange={(e) => setQrTargetDomain(e.target.value)}
                                     className="w-full p-2 rounded-xl border border-slate-200 bg-white font-mono text-xs font-semibold"
                                 >
+                                    <option value="https://www.suryafamilyrestaurant.com">
+                                        Official Domain: https://www.suryafamilyrestaurant.com
+                                    </option>
                                     <option value="https://suryafamilyrestaurant.com">
-                                        Official Domain: https://suryafamilyrestaurant.com
-                                    </option>
-                                    <option value="https://surya-resto.vercel.app">
-                                        Production (Vercel): https://surya-resto.vercel.app
-                                    </option>
-                                    <option value="https://frontend-lake-iota-65.vercel.app">
-                                        Vercel Preview: https://frontend-lake-iota-65.vercel.app
+                                        Root Domain: https://suryafamilyrestaurant.com
                                     </option>
                                     <option value="http://localhost:3000">
                                         Localhost (Port 3000): http://localhost:3000

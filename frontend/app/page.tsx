@@ -971,7 +971,7 @@ export default function SuryaLandingPage() {
                                 </div>
                                 <div className="bg-white p-2.5 rounded-2xl inline-block shadow-md border-2 border-[#D4AF37]">
                                     <img
-                                        src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=https%3A%2F%2Fsurya-resto.vercel.app%2Forder%3Fbranch%3D1%26table%3DT1"
+                                        src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=https%3A%2F%2Fwww.suryafamilyrestaurant.com%2Forder%3Fbranch%3D1%26table%3DT1"
                                         alt="Scan QR code for Table 1"
                                         className="w-28 h-28 object-contain"
                                     />
