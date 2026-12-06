@@ -8,7 +8,7 @@ export async function POST(request: NextRequest) {
         const cashierName = String(body.cashier_name || "Surya Cashier");
         const cashierId = Number(body.cashier_id || 1);
 
-        const current = serverDb.getCurrentShift();
+        const current = await serverDb.getCurrentShift();
         if (current) {
             return NextResponse.json(
                 { detail: "A shift is already open. Close it before opening a new one.", current_shift: current },
@@ -16,7 +16,7 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        const shift = serverDb.openShift(openingFloatPaise, cashierName, cashierId);
+        const shift = await serverDb.openShift(openingFloatPaise, cashierName, cashierId);
         return NextResponse.json(shift, { status: 201 });
     } catch (err: any) {
         console.error("POST /api/shifts/open error:", err);

@@ -10,7 +10,7 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ detail: "Phone number is required" }, { status: 400 });
         }
 
-        const result = serverDb.checkCustomer(phone);
+        const result = await serverDb.checkCustomer(phone);
         return NextResponse.json(result, { status: 200 });
     } catch (err: any) {
         console.error("POST /api/customer/check-phone error:", err);

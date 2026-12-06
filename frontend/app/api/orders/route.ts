@@ -7,7 +7,7 @@ export async function GET(req: Request) {
     const order_type = searchParams.get("order_type") || undefined;
     const limit = searchParams.get("limit") ? Number(searchParams.get("limit")) : undefined;
 
-    const orders = serverDb.getOrders({ status, order_type, limit });
+    const orders = await serverDb.getOrders({ status, order_type, limit });
     return NextResponse.json(orders);
 }
 
@@ -21,7 +21,7 @@ export async function POST(req: Request) {
             );
         }
 
-        const newOrder = serverDb.createOrder({
+        const newOrder = await serverDb.createOrder({
             order_type: body.order_type,
             table_id: body.table_id ? Number(body.table_id) : null,
             customer_name: body.customer_name,

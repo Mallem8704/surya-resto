@@ -3,7 +3,7 @@ import { serverDb } from "@/lib/serverDb";
 
 export async function GET() {
     try {
-        const outlet = serverDb.getOutlet();
+        const outlet = await serverDb.getOutlet();
         return NextResponse.json([outlet], { status: 200 });
     } catch (err: any) {
         console.error("GET /api/outlets/list error:", err);

@@ -5,18 +5,7 @@ export async function GET(request: NextRequest) {
     try {
         const { searchParams } = new URL(request.url);
         const orderId = searchParams.get("order_id");
-
-        let payments = serverDb.getOutlet() ? (serverDb as any).getPayments?.() : [];
-        if (!payments) {
-            // Aggregate from orders
-            const orders = serverDb.getOrders();
-            payments = orders.flatMap((o) => o.payments);
-        }
-
-        if (orderId) {
-            payments = payments.filter((p: any) => p.order_id === Number(orderId));
-        }
-
+        const payments = await serverDb.getPayments(orderId ? Number(orderId) : undefined);
         return NextResponse.json(payments, { status: 200 });
     } catch (err: any) {
         console.error("GET /api/payments error:", err);
@@ -33,17 +22,17 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ detail: "order_id is required" }, { status: 400 });
         }
 
-        const order = serverDb.getOrderById(Number(order_id));
+        const [order, outlet] = await Promise.all([
+            await serverDb.getOrderById(Number(order_id)),
+            await serverDb.getOutlet(),
+        ]);
+
         if (!order) {
             return NextResponse.json({ detail: "Order not found" }, { status: 404 });
         }
 
-        const outlet = serverDb.getOutlet();
         const payablePaise = amount_paise || order.total_paise;
         const amountRupees = (payablePaise / 100).toFixed(2);
-
-        // Generate NPCI Compliant Dynamic UPI URI
-        // Format: upi://pay?pa={vpa}&pn={name}&am={amount}&tn={note}&cu=INR
         const note = `Bill_${order.order_number}`;
         const upiString = `upi://pay?pa=${encodeURIComponent(outlet.upi_vpa)}&pn=${encodeURIComponent(
             outlet.name

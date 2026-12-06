@@ -4,16 +4,11 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { API_BASE } from "@/lib/api";
 import { safeStorage } from "@/lib/safeStorage";
 
-// Derive WebSocket URL from API_BASE or window location
+// Standalone Next.js Architecture: native SSE (/api/realtime) is primary everywhere.
 function getWsBase(): string {
     const envWs = process.env.NEXT_PUBLIC_WS_URL;
-    if (envWs && !envWs.includes("onrender.com") && !envWs.includes("render.com")) return envWs;
-    if (typeof window !== "undefined") {
-        const isLocalhost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
-        if (isLocalhost) {
-            return "ws://127.0.0.1:8000/ws";
-        }
-        return ""; // In cloud/Vercel standalone mode, SSE (/api/realtime) is primary
+    if (envWs && !envWs.includes("onrender.com") && !envWs.includes("render.com") && !envWs.includes("8000")) {
+        return envWs;
     }
     return "";
 }

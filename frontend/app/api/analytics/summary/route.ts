@@ -3,7 +3,7 @@ import { serverDb } from "@/lib/serverDb";
 
 export async function GET() {
     try {
-        const summary = serverDb.getAnalyticsSummary();
+        const summary = await serverDb.getAnalyticsSummary();
         return NextResponse.json(summary, { status: 200 });
     } catch (err: any) {
         console.error("GET /api/analytics/summary error:", err);

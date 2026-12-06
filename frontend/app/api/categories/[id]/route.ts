@@ -6,7 +6,7 @@ export async function GET(
     { params }: { params: Promise<{ id: string }> }
 ) {
     const { id } = await params;
-    const cat = serverDb.getCategoryById(Number(id));
+    const cat = await serverDb.getCategoryById(Number(id));
     if (!cat) {
         return NextResponse.json({ detail: "Category not found" }, { status: 404 });
     }

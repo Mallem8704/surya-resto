@@ -6,7 +6,7 @@ export async function PATCH(
     { params }: { params: Promise<{ id: string }> }
 ) {
     const { id } = await params;
-    const call = serverDb.attendServiceCall(Number(id));
+    const call = await serverDb.attendServiceCall(Number(id));
     if (!call) {
         return NextResponse.json({ detail: "Service call not found" }, { status: 404 });
     }

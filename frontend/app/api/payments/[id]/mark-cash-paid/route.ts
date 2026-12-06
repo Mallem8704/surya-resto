@@ -14,12 +14,12 @@ export async function POST(request: NextRequest, context: RouteContext) {
         }
 
         const body = await request.json().catch(() => ({}));
-        const order = serverDb.getOrderById(orderId);
+        const order = await serverDb.getOrderById(orderId);
         if (!order) {
             return NextResponse.json({ detail: "Order not found" }, { status: 404 });
         }
 
-        const result = serverDb.tenderCash(orderId, order.total_paise);
+        const result = await serverDb.tenderCash(orderId, order.total_paise);
         return NextResponse.json(
             {
                 message: "Marked as cash paid",

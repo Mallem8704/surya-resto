@@ -9,6 +9,6 @@ export async function POST(
     const body = await req.json().catch(() => ({}));
     const callType = body.call_type || "waiter";
 
-    const call = serverDb.createServiceCall(Number(id), callType);
+    const call = await serverDb.createServiceCall(Number(id), callType);
     return NextResponse.json(call);
 }

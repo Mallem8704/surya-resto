@@ -3,7 +3,7 @@ import { serverDb } from "@/lib/serverDb";
 
 export async function GET() {
     try {
-        const coupons = serverDb.getActiveCoupons();
+        const coupons = await serverDb.getActiveCoupons();
         return NextResponse.json(coupons, { status: 200 });
     } catch (err: any) {
         console.error("GET /api/coupons/active error:", err);

@@ -27,7 +27,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
             );
         }
 
-        const updated = serverDb.updateReservationStatus(resId, status);
+        const updated = await serverDb.updateReservationStatus(resId, status);
         if (!updated) {
             return NextResponse.json({ detail: "Reservation not found" }, { status: 404 });
         }

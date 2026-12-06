@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ detail: "Valid amount_paise is required" }, { status: 400 });
         }
 
-        const result = serverDb.recordPettyCash(shiftId, type, amountPaise, reason);
+        const result = await serverDb.recordPettyCash(shiftId, type, amountPaise, reason);
         if (!result) {
             return NextResponse.json({ detail: "Active open shift not found" }, { status: 404 });
         }

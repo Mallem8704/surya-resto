@@ -11,7 +11,7 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ detail: "Both phone and address are required" }, { status: 400 });
         }
 
-        const customer = serverDb.saveCustomerAddress(phone, address);
+        const customer = await serverDb.saveCustomerAddress(phone, address);
         return NextResponse.json(
             { message: "Address saved successfully", customer },
             { status: 200 }

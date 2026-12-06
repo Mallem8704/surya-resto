@@ -26,7 +26,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
             return NextResponse.json({ detail: "actual_cash_paise is required" }, { status: 400 });
         }
 
-        const shift = serverDb.closeShift(shiftId, actualCashPaise, denominationsJson, closingNotes);
+        const shift = await serverDb.closeShift(shiftId, actualCashPaise, denominationsJson, closingNotes);
         if (!shift) {
             return NextResponse.json({ detail: "Shift not found" }, { status: 404 });
         }

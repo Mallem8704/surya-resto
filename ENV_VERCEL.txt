@@ -11,8 +11,14 @@ NEXT_PUBLIC_STANDALONE=true
 NEXT_PUBLIC_WS_URL=
 
 # 3. Production Website Domain (Canonical SEO & Metadata)
-NEXT_PUBLIC_SITE_URL=https://surya-resto.vercel.app
+NEXT_PUBLIC_SITE_URL=https://www.suryafamilyrestaurant.com
 
 # 4. Customer Ordering Mode Feature Flags
 NEXT_PUBLIC_ENABLE_TABLE_BOOKING=true
 NEXT_PUBLIC_ENABLE_TABLE_ORDERING=true
+
+# 5. Supabase Cloud Database (REQUIRED for persistent orders, tables, payments & sync)
+SUPABASE_URL=https://poexygwbosuxbezeastc.supabase.co
+SUPABASE_SECRET_KEY=<PASTE_YOUR_SUPABASE_SECRET_KEY_IN_VERCEL_DASHBOARD>
+NEXT_PUBLIC_SUPABASE_URL=https://poexygwbosuxbezeastc.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_gmrvTKp0DnRvIbZ6JMTamg_EJjxcMjz

@@ -36,7 +36,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
             );
         }
 
-        const order = serverDb.updateOrderStatus(orderId, status);
+        const order = await serverDb.updateOrderStatus(orderId, status);
         if (!order) {
             return NextResponse.json({ detail: "Order not found" }, { status: 404 });
         }

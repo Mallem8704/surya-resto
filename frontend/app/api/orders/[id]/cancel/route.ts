@@ -16,7 +16,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
         const body = await request.json().catch(() => ({}));
         const reason = body.reason || "Customer/Cashier cancellation";
 
-        const order = serverDb.cancelOrder(orderId, reason);
+        const order = await serverDb.cancelOrder(orderId, reason);
         if (!order) {
             return NextResponse.json({ detail: "Order not found" }, { status: 404 });
         }

@@ -274,3 +274,33 @@ export async function getAuthenticatedUser(req: Request): Promise<StaffUserPaylo
         outlet_id: Number(payload.outlet_id || 1),
     };
 }
+
+export async function getAuthenticatedCustomer(req: Request): Promise<{ id: number; phone: string; name: string } | null> {
+    const xToken = req.headers.get("x-customer-token") || req.headers.get("X-Customer-Token");
+    const authHeader = req.headers.get("authorization") || req.headers.get("Authorization");
+    const rawToken = xToken || (authHeader?.startsWith("Bearer ") ? authHeader.substring(7).trim() : null);
+
+    if (rawToken) {
+        const payload = await verifyToken(rawToken);
+        if (payload) {
+            const phone =
+                payload.phone ||
+                (typeof payload.email === "string" && payload.email.endsWith("@customer.surya")
+                    ? payload.email.split("@")[0]
+                    : null);
+            if (phone) {
+                return {
+                    id: Number(payload.sub || payload.id || 1),
+                    phone: String(phone),
+                    name: String(payload.name || "Customer"),
+                };
+            }
+        }
+    }
+
+    const phoneHeader = req.headers.get("x-customer-phone") || req.headers.get("x-phone");
+    if (phoneHeader) {
+        return { id: 1, phone: phoneHeader, name: "Customer" };
+    }
+    return null;
+}

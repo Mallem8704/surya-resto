@@ -14,7 +14,7 @@ export async function PATCH(
         return NextResponse.json({ detail: "Invalid table status" }, { status: 400 });
     }
 
-    const updated = serverDb.updateTableStatus(Number(id), status, active_order_id);
+    const updated = await serverDb.updateTableStatus(Number(id), status, active_order_id);
     if (!updated) {
         return NextResponse.json({ detail: "Table not found" }, { status: 404 });
     }

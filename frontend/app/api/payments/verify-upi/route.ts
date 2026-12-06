@@ -11,7 +11,7 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ detail: "Valid order_id is required" }, { status: 400 });
         }
 
-        const order = serverDb.verifyUpiPayment(orderId, isApproved);
+        const order = await serverDb.verifyUpiPayment(orderId, isApproved);
         if (!order) {
             return NextResponse.json({ detail: "Order not found" }, { status: 404 });
         }

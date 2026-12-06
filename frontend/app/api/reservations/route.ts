@@ -6,7 +6,7 @@ export async function GET(request: NextRequest) {
         const { searchParams } = new URL(request.url);
         const date = searchParams.get("date") || undefined;
 
-        const reservations = serverDb.getReservations(date);
+        const reservations = await serverDb.getReservations(date);
         return NextResponse.json(reservations, { status: 200 });
     } catch (err: any) {
         console.error("GET /api/reservations error:", err);
@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        const reservation = serverDb.createReservation({
+        const reservation = await serverDb.createReservation({
             customer_name,
             customer_phone,
             party_size: Number(party_size) || 2,

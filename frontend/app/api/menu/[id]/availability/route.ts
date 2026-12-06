@@ -9,7 +9,7 @@ export async function PATCH(
     const body = await req.json();
     const is_available = Boolean(body.is_available);
 
-    const updated = serverDb.toggleItemAvailability(Number(id), is_available);
+    const updated = await serverDb.toggleItemAvailability(Number(id), is_available);
     if (!updated) {
         return NextResponse.json({ detail: "Menu item not found" }, { status: 404 });
     }

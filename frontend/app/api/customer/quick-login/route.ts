@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { serverDb } from "@/lib/serverDb";
-import { signJwtToken } from "@/lib/authServer";
+import { signCustomerToken } from "@/lib/authServer";
 
 export async function POST(request: NextRequest) {
     try {
@@ -12,13 +12,12 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ detail: "Valid 10-digit phone number is required" }, { status: 400 });
         }
 
-        const customer = serverDb.quickLoginCustomer(phone, name);
+        const customer = await serverDb.quickLoginCustomer(phone, name);
 
-        const token = await signJwtToken({
+        const token = await signCustomerToken({
             id: customer.id,
-            email: `${customer.phone}@customer.surya`,
-            role: "customer",
-            outlet_id: 1,
+            phone: customer.phone,
+            name: customer.name || "Customer",
         });
 
         return NextResponse.json(

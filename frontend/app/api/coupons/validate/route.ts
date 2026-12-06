@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ detail: "Valid subtotal_paise is required" }, { status: 400 });
         }
 
-        const result = serverDb.validateCoupon(code, subtotalPaise);
+        const result = await serverDb.validateCoupon(code, subtotalPaise);
         if (!result.valid) {
             return NextResponse.json({ detail: result.message }, { status: 400 });
         }

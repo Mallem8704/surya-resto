@@ -13,7 +13,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
             return NextResponse.json({ detail: "Invalid table ID" }, { status: 400 });
         }
 
-        const table = serverDb.getTableById(tableId);
+        const table = await serverDb.getTableById(tableId);
         if (!table) {
             return NextResponse.json({ detail: "Table not found" }, { status: 404 });
         }
@@ -22,7 +22,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
             return NextResponse.json(null, { status: 200 });
         }
 
-        const order = serverDb.getOrderById(table.active_order_id);
+        const order = await serverDb.getOrderById(table.active_order_id);
         return NextResponse.json(order || null, { status: 200 });
     } catch (err: any) {
         console.error("GET /api/tables/[id]/active-order error:", err);

@@ -3,7 +3,7 @@ import { serverDb } from "@/lib/serverDb";
 
 export async function GET() {
     try {
-        const data = serverDb.getRevenueOverTime();
+        const data = await serverDb.getRevenueOverTime();
         return NextResponse.json(data, { status: 200 });
     } catch (err: any) {
         console.error("GET /api/analytics/revenue-over-time error:", err);

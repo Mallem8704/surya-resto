@@ -13,7 +13,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
             return NextResponse.json({ detail: "Invalid order ID" }, { status: 400 });
         }
 
-        const order = serverDb.getOrderById(orderId);
+        const order = await serverDb.getOrderById(orderId);
         if (!order) {
             return NextResponse.json({ detail: "Order not found" }, { status: 404 });
         }
@@ -38,7 +38,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
             return NextResponse.json({ detail: "Status is required" }, { status: 400 });
         }
 
-        const order = serverDb.updateOrderStatus(orderId, body.status);
+        const order = await serverDb.updateOrderStatus(orderId, body.status);
         if (!order) {
             return NextResponse.json({ detail: "Order not found" }, { status: 404 });
         }

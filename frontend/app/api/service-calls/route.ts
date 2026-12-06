@@ -4,11 +4,8 @@ import { serverDb } from "@/lib/serverDb";
 export async function GET(request: NextRequest) {
     try {
         const { searchParams } = new URL(request.url);
-        const status = searchParams.get("status");
-
-        const calls = (serverDb as any).getServiceCalls
-            ? (serverDb as any).getServiceCalls(status)
-            : [];
+        const status = searchParams.get("status") || undefined;
+        const calls = await serverDb.getServiceCalls(status);
         return NextResponse.json(calls, { status: 200 });
     } catch (err: any) {
         console.error("GET /api/service-calls error:", err);
@@ -26,7 +23,7 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ detail: "Valid table_id is required" }, { status: 400 });
         }
 
-        const call = serverDb.createServiceCall(tableId, callType);
+        const call = await serverDb.createServiceCall(tableId, callType);
         return NextResponse.json(call, { status: 201 });
     } catch (err: any) {
         console.error("POST /api/service-calls error:", err);

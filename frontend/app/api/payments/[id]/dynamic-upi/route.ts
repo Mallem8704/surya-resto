@@ -13,12 +13,12 @@ export async function GET(request: NextRequest, context: RouteContext) {
             return NextResponse.json({ detail: "Invalid order ID" }, { status: 400 });
         }
 
-        const order = serverDb.getOrderById(orderId);
+        const order = await serverDb.getOrderById(orderId);
         if (!order) {
             return NextResponse.json({ detail: "Order not found" }, { status: 404 });
         }
 
-        const outlet = serverDb.getOutlet();
+        const outlet = await serverDb.getOutlet();
         const amountRupees = (order.total_paise / 100).toFixed(2);
         const note = `Bill_${order.order_number}`;
         const upiString = `upi://pay?pa=${encodeURIComponent(outlet.upi_vpa)}&pn=${encodeURIComponent(

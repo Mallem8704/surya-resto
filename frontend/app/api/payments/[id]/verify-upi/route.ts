@@ -16,7 +16,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
         const body = await request.json().catch(() => ({}));
         const isApproved = body.is_approved !== false;
 
-        const order = serverDb.verifyUpiPayment(orderId, isApproved);
+        const order = await serverDb.verifyUpiPayment(orderId, isApproved);
         if (!order) {
             return NextResponse.json({ detail: "Order not found" }, { status: 404 });
         }

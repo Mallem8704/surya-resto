@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        const payment = serverDb.submitUpiRef(orderId, utrNumber);
+        const payment = await serverDb.submitUpiRef(orderId, utrNumber);
         if (!payment) {
             return NextResponse.json({ detail: "Order not found" }, { status: 404 });
         }

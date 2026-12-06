@@ -6,7 +6,7 @@ export async function GET(
     { params }: { params: Promise<{ id: string }> }
 ) {
     const { id } = await params;
-    const table = serverDb.getTableById(Number(id));
+    const table = await serverDb.getTableById(Number(id));
     if (!table) {
         return NextResponse.json({ detail: "Table not found" }, { status: 404 });
     }

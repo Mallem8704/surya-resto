@@ -1,20 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
 import { serverDb } from "@/lib/serverDb";
+import { getAuthenticatedCustomer } from "@/lib/authServer";
 
 export async function GET(request: NextRequest) {
     try {
         const { searchParams } = new URL(request.url);
-        const phone =
-            searchParams.get("phone") ||
-            request.headers.get("x-customer-phone") ||
-            request.headers.get("x-phone") ||
-            "";
+        const cust = await getAuthenticatedCustomer(request);
+        const phone = searchParams.get("phone") || cust?.phone || "";
 
         if (!phone) {
-            return NextResponse.json({ detail: "Customer phone is required to retrieve orders" }, { status: 400 });
+            return NextResponse.json({ detail: "Customer phone or token is required to retrieve orders" }, { status: 400 });
         }
 
-        const orders = serverDb.getCustomerOrders(phone);
+        const orders = await serverDb.getCustomerOrders(phone);
         return NextResponse.json(orders, { status: 200 });
     } catch (err: any) {
         console.error("GET /api/customer/orders error:", err);

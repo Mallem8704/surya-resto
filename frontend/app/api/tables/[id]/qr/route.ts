@@ -14,7 +14,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
             return NextResponse.json({ detail: "Invalid table ID" }, { status: 400 });
         }
 
-        const table = serverDb.getTableById(tableId);
+        const table = await serverDb.getTableById(tableId);
         if (!table) {
             return NextResponse.json({ detail: "Table not found" }, { status: 404 });
         }

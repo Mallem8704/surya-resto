@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ detail: "Valid tendered amount is required" }, { status: 400 });
         }
 
-        const result = serverDb.tenderCash(orderId, tenderedPaise);
+        const result = await serverDb.tenderCash(orderId, tenderedPaise);
         if (!result) {
             return NextResponse.json({ detail: "Order not found" }, { status: 404 });
         }

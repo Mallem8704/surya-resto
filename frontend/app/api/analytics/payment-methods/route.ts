@@ -3,7 +3,7 @@ import { serverDb } from "@/lib/serverDb";
 
 export async function GET() {
     try {
-        const breakdown = serverDb.getPaymentMethodsBreakdown();
+        const breakdown = await serverDb.getPaymentMethodsBreakdown();
         return NextResponse.json(breakdown, { status: 200 });
     } catch (err: any) {
         console.error("GET /api/analytics/payment-methods error:", err);

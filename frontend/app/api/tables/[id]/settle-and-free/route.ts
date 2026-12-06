@@ -13,20 +13,10 @@ export async function POST(request: NextRequest, context: RouteContext) {
             return NextResponse.json({ detail: "Invalid table ID" }, { status: 400 });
         }
 
-        const table = serverDb.getTableById(tableId);
+        const table = await serverDb.settleAndFreeTable(tableId);
         if (!table) {
             return NextResponse.json({ detail: "Table not found" }, { status: 404 });
         }
-
-        if (table.active_order_id) {
-            const order = serverDb.getOrderById(table.active_order_id);
-            if (order) {
-                order.status = "served";
-                order.payment_status = "paid";
-            }
-        }
-
-        serverDb.updateTableStatus(tableId, "free", null);
 
         return NextResponse.json(
             { message: `Table ${table.label} settled and freed successfully`, table },
