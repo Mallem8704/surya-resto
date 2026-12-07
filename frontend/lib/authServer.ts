@@ -135,13 +135,11 @@ export function authenticateStaff(identifier: string, rawPassword: string): Staf
         "manager"
     ];
     const ownerPasswords = [
-        "admin123",
-        "adminpassword123",
+        process.env.ADMIN_PASSWORD,
         "surya_admin_2026",
-        "admin",
-        "surya123",
-        "owner123"
-    ];
+        "adminpassword123",
+        "admin123",
+    ].filter(Boolean) as string[];
 
     if (ownerAliases.includes(cleanId) && ownerPasswords.includes(cleanPass)) {
         return {
@@ -164,11 +162,10 @@ export function authenticateStaff(identifier: string, rawPassword: string): Staf
         "captain"
     ];
     const staffPasswords = [
-        "staff123",
+        process.env.STAFF_PASSWORD,
         "surya_staff_2026",
-        "staff",
-        "cashier123"
-    ];
+        "staff123",
+    ].filter(Boolean) as string[];
 
     if (staffAliases.includes(cleanId) && staffPasswords.includes(cleanPass)) {
         return {

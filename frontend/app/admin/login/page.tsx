@@ -67,14 +67,15 @@ function AdminLoginContent() {
                         <span className="text-[11px] text-slate-500 font-mono">11 AM – 10:30 PM</span>
                     </div>
 
-                    {/* 1-Tap Quick Staff Credentials */}
+                    {/* 1-Tap Quick Staff Credentials — restricted strictly to local on-premise POS */}
+                    {typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") && (
                     <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
                         <div className="flex items-center justify-between text-xs font-bold text-slate-700">
                             <div className="flex items-center gap-1.5">
                                 <UserCheck className="w-3.5 h-3.5 text-blue-600" />
                                 <span>1-Tap Staff Login:</span>
                             </div>
-                            <span className="text-[10px] text-slate-400 font-normal">Official Credentials</span>
+                            <span className="text-[10px] text-slate-400 font-normal">Local Dev Only</span>
                         </div>
                         <div className="grid grid-cols-2 gap-2">
                             <button
@@ -85,7 +86,7 @@ function AdminLoginContent() {
                                 <Crown className="w-3.5 h-3.5 text-blue-600 shrink-0" />
                                 <div>
                                     <div className="leading-tight">Manager / Owner</div>
-                                    <div className="text-[10px] font-normal text-slate-500">admin123</div>
+                                    <div className="text-[10px] font-normal text-slate-500">Quick Fill</div>
                                 </div>
                             </button>
                             <button
@@ -96,11 +97,12 @@ function AdminLoginContent() {
                                 <UserCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                                 <div>
                                     <div className="leading-tight">Floor Cashier</div>
-                                    <div className="text-[10px] font-normal text-slate-500">staff123</div>
+                                    <div className="text-[10px] font-normal text-slate-500">Quick Fill</div>
                                 </div>
                             </button>
                         </div>
                     </div>
+                    )}
 
                     <form onSubmit={handleSubmit} className="space-y-4">
                         <div>
