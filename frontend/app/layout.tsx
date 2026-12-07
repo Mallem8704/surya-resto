@@ -27,27 +27,35 @@ const SITE_URL =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Surya Family Restaurant Kadiri | Authentic Biryani, Punjabi Curries & Family Dining",
+    default: "Best Restaurant in Kadiri | Surya Family Restaurant — Authentic Biryani & Best Food",
     template: "%s | Surya Family Restaurant Kadiri",
   },
   description:
-    "Surya Family Restaurant (సూర్య ఫ్యామిలీ రెస్టారెంట్ కదిరి), rated 4.8★ on Google. Located on Bypass Road, opposite RTC Bus Stand, Kadiri. Renowned for authentic Hyderabadi Biryani, Punjabi Chicken Curry, Butter Naan, and pure family dining.",
+    "Rated 4.8★ on Google — Surya Family Restaurant (సూర్య ఫ్యామిలీ రెస్టారెంట్ కదిరి) is the best restaurant in Kadiri for authentic Hyderabadi Dum Biryani, Chitti Muthyalu Biryani, Tandoori, Punjabi Curries & AC Family Dining. Opp. RTC Bus Stand, Bypass Road, Kadiri. Order online or book a table.",
   keywords: [
+    "best restaurant in kadiri",
+    "best food in kadiri",
+    "top restaurant in kadiri",
+    "good restaurant in kadiri",
     "surya family restaurant kadiri",
     "surya restaurant kadiri",
     "సూర్య ఫ్యామిలీ రెస్టారెంట్ కదిరి",
-    "restaurants in kadiri",
     "best biryani in kadiri",
-    "family restaurant kadiri",
-    "opposite rtc bus stand kadiri",
-    "punjabi chicken curry butter naan kadiri",
+    "best family restaurant in kadiri",
+    "best non veg restaurant in kadiri",
+    "best veg restaurant in kadiri",
+    "restaurants in kadiri",
+    "restaurants near rtc bus stand kadiri",
     "kadiri bypass road restaurant",
-    "veg non veg restaurant kadiri",
+    "chitti muthyalu biryani kadiri",
+    "punjabi chicken curry butter naan kadiri",
+    "dinner places in kadiri",
     "surya restaurant online order",
+    "free food delivery kadiri",
   ],
-  authors: [{ name: "Surya Family Restaurant" }],
-  creator: "Surya Family Restaurant",
-  publisher: "Surya Family Restaurant",
+  authors: [{ name: "Surya Family Restaurant Kadiri" }],
+  creator: "Surya Family Restaurant Kadiri",
+  publisher: "Surya Family Restaurant Kadiri",
   alternates: {
     canonical: "/",
   },
@@ -55,23 +63,23 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: SITE_URL,
-    siteName: "Surya Family Restaurant — Kadiri",
-    title: "Surya Family Restaurant Kadiri | 4.8★ Rated Family Dining & Biryani",
+    siteName: "Surya Family Restaurant — Best Restaurant in Kadiri",
+    title: "Best Restaurant in Kadiri | Surya Family Restaurant (4.8★ Rated)",
     description:
-      "Kadiri's favorite destination for authentic Hyderabadi Dum Biryani, Punjabi Chicken Curry, Tandoori Starters & Butter Naan. Scan QR to order at table or take away.",
+      "Kadiri's #1 family dining & biryani destination. Authentic Hyderabadi Dum Biryani, Chitti Muthyalu Biryani, Tandoori & Punjabi Curries. Order free delivery or book a table.",
     images: [
       {
         url: "/logo.png",
         width: 800,
         height: 800,
-        alt: "Surya Family Restaurant Kadiri Logo",
+        alt: "Surya Family Restaurant Kadiri — Best Restaurant & Best Food in Kadiri",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Surya Family Restaurant — Kadiri",
-    description: "Authentic Biryani, Punjabi Curries & Table QR Ordering in Kadiri.",
+    title: "Best Restaurant in Kadiri | Surya Family Restaurant",
+    description: "4.8★ Rated Best Food & Authentic Biryani in Kadiri. Opp. RTC Bus Stand, Bypass Road.",
     images: ["/logo.png"],
   },
   icons: {
@@ -89,6 +97,13 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
   },
   manifest: "/manifest.json",
   verification: {
@@ -105,26 +120,39 @@ const restaurantStructuredData = {
       "name": "Surya Family Restaurant",
       "alternateName": [
         "Surya Restaurant Kadiri",
+        "Best Restaurant in Kadiri — Surya Family Restaurant",
         "సూర్య ఫ్యామిలీ రెస్టారెంట్ కదిరి",
         "Surya Family Restaurant Bypass Road"
       ],
+      "description":
+        "Rated 4.8★ on Google, Surya Family Restaurant is the best family restaurant in Kadiri, Andhra Pradesh, famous for authentic Hyderabadi Dum Biryani, Chitti Muthyalu Biryani, Tandoori Kebabs, Punjabi Curries, and pure AC family dining.",
       "image": [
-        `${SITE_URL}/logo.png`
+        `${SITE_URL}/logo.png`,
+        `${SITE_URL}/dishes/3d_biryani.jpg`
       ],
       "url": SITE_URL,
       "telephone": "+91 98803 58634",
-      "priceRange": "₹200 - ₹400",
+      "priceRange": "₹150 - ₹400",
       "servesCuisine": [
         "Hyderabadi Biryani",
+        "Andhra Cuisine",
         "North Indian / Punjabi",
-        "Tandoori",
-        "Andhra Specials",
+        "Tandoori & Kebabs",
         "Chinese",
         "South Indian"
       ],
       "currenciesAccepted": "INR",
       "paymentAccepted": "Cash, UPI, Credit Card, Debit Card, Google Pay, PhonePe, Paytm",
       "acceptsReservations": "True",
+      "hasMenu": `${SITE_URL}/order`,
+      "areaServed": {
+        "@type": "City",
+        "name": "Kadiri",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Andhra Pradesh"
+        }
+      },
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Dhandubatu Street, Bypass road, opposite to RTC Bus Stand, Police Quarters",
@@ -151,6 +179,61 @@ const restaurantStructuredData = {
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
           "opens": "11:00",
           "closes": "22:30"
+        }
+      ],
+      "potentialAction": [
+        {
+          "@type": "OrderAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": `${SITE_URL}/delivery`,
+            "actionPlatform": [
+              "http://schema.org/DesktopWebPlatform",
+              "http://schema.org/MobileWebPlatform"
+            ]
+          },
+          "deliveryMethod": "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet"
+        },
+        {
+          "@type": "ReserveAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": `${SITE_URL}/book-table`,
+            "actionPlatform": [
+              "http://schema.org/DesktopWebPlatform",
+              "http://schema.org/MobileWebPlatform"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which is the best restaurant in Kadiri for family dining and biryani?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Surya Family Restaurant, located on Bypass Road opposite the RTC Bus Stand in Kadiri, is rated 4.8★ on Google and is widely recognized as the best family restaurant in Kadiri for authentic Hyderabadi Dum Biryani, Chitti Muthyalu Biryani, Tandoori starters, and Punjabi curries."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Surya Family Restaurant Kadiri offer free online food delivery?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! You can order food online directly at https://www.suryafamilyrestaurant.com/delivery for fast, zero-delivery-fee doorstep delivery across Kadiri town."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the opening hours and phone number of Surya Family Restaurant Kadiri?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Surya Family Restaurant is open daily from 11:00 AM to 10:30 PM. For table reservations or orders, call +91 98803 58634 or book online at https://www.suryafamilyrestaurant.com/book-table."
+          }
         }
       ]
     }

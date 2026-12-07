@@ -1,10 +1,12 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Surya Family Restaurant Menu & Prices | Biryani, Curries, Tandoor & Butter Naan in Kadiri",
+  title: "Best Food & Biryani Menu in Kadiri | Surya Family Restaurant Prices",
   description:
-    "Explore the authentic food menu with prices at Surya Family Restaurant Kadiri (సూర్య ఫ్యామిలీ రెస్టారెంట్). Hyderabadi Chicken Dum Biryani, Punjabi Chicken Curry, Butter Naan, Tandoori Starters, Paneer Specials and Chinese. Order online or scan table QR code.",
+    "Explore the official menu & prices at Surya Family Restaurant — the best restaurant in Kadiri. Hyderabadi Chicken Dum Biryani, Chitti Muthyalu Biryani, Tandoori, Punjabi Curries, Butter Naan & Veg Specials.",
   keywords: [
+    "best food in kadiri",
+    "best biryani in kadiri",
     "surya restaurant menu",
     "surya family restaurant kadiri menu",
     "సూర్య ఫ్యామిలీ రెస్టారెంట్ మెనూ",
@@ -14,9 +16,12 @@ export const metadata: Metadata = {
     "tandoori chicken kadiri",
     "surya restaurant online order",
   ],
+  alternates: {
+    canonical: "/order",
+  },
   openGraph: {
-    title: "Surya Family Restaurant Menu & Prices - Kadiri",
-    description: "Scan table QR or order online: Biryani, Punjabi Curries, Tandoor & Family Packs.",
+    title: "Best Food & Biryani Menu in Kadiri — Surya Family Restaurant",
+    description: "Scan table QR or order online: Hyderabadi Biryani, Chitti Muthyalu Biryani, Punjabi Curries & Tandoor.",
     images: ["/logo.png"],
   },
 };
